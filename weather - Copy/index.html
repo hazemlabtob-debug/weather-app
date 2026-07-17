@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الطقس</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .activity-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .activity-card:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .status-indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-green { background-color: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+        .status-orange { background-color: #f39c12; box-shadow: 0 0 8px #f39c12; }
+        .status-red { background-color: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <div class="weather-app">
+        <header class="location-section">
+            <div class="location-info">
+                <button class="location-badge" id="locationBtn">
+                    📍 <span id="locationText">القاهرة</span>
+                </button>
+            </div>
+            <button class="location-btn" id="manualLocationBtn">اختر الموقع</button>
+        </header>
+
+        <main class="main-weather-card">
+            <div class="weather-status-wrapper">
+                <div>
+                    <h1 class="temp-large" id="mainTemp">32°</h1>
+                    <p class="weather-condition" id="mainCondition">صافي</p>
+                </div>
+                <div style="font-size: 64px;">☀️</div>
+            </div>
+            <div class="weather-meta">
+                <div class="meta-item" id="minTemp">⬇️ 24°</div>
+                <div class="meta-item" id="maxTemp">⬆️ 34°</div>
+                <div class="meta-item" id="rainChance">💧 أمطار: 0%</div>
+            </div>
+        </main>
+
+        <section class="details-section">
+            <h3 class="section-title">تفاصيل الطقس</h3>
+            <div class="details-grid">
+                <div class="detail-item"><span>سرعة الرياح</span><strong id="windSpeed">12 كم/س</strong></div>
+                <div class="detail-item"><span>الرطوبة</span><strong id="humidity">45%</strong></div>
+                <div class="detail-item"><span>جودة الهواء</span><strong id="airQuality">جيد (50)</strong></div>
+                <div class="detail-item"><span>نقطة الندى</span><strong id="dewPoint">18°</strong></div>
+                <div class="detail-item"><span>الضغط الجوي</span><strong id="pressure">1012 hPa</strong></div>
+                <div class="detail-item"><span>مؤشر الأشعة ف.b</span><strong id="uvIndex">6 (متوسط)</strong></div>
+                <div class="detail-item"><span>الرؤية</span><strong id="visibility">10 كم</strong></div>
+                <div class="detail-item"><span>مرحلة القمر</span><strong id="moonPhase">هلال متزايد</strong></div>
+                <div class="detail-item"><span>الشروق</span><strong id="sunrise">05:29 ص</strong></div>
+                <div class="detail-item"><span>الغروب</span><strong id="sunset">06:58 م</strong></div>
+            </div>
+        </section>
+
+        <section class="activities-section">
+            <h3 class="section-title">أنشطة اليوم المناسبة</h3>
+            <div class="activities-grid">
+                <div class="activity-card" id="activity-run">
+                    <span class="activity-name">🏃‍♂️ الجري</span>
+                    <span class="status-indicator" id="ind-run"></span>
+                </div>
+                <div class="activity-card" id="activity-camp">
+                    <span class="activity-name">⛺ التخييم</span>
+                    <span class="status-indicator" id="ind-camp"></span>
+                </div>
+                <div class="activity-card" id="activity-bike">
+                    <span class="activity-name">🚴‍♂️ ركوب الدراجات</span>
+                    <span class="status-indicator" id="ind-bike"></span>
+                </div>
+                <div class="activity-card" id="activity-garden">
+                    <span class="activity-name">🌱 البستنة</span>
+                    <span class="status-indicator" id="ind-garden"></span>
+                </div>
+                <div class="activity-card" id="activity-tennis">
+                    <span class="activity-name">🎾 التنس</span>
+                    <span class="status-indicator" id="ind-tennis"></span>
+                </div>
+                <div class="activity-card" id="activity-pickle">
+                    <span class="activity-name">🏓 بيكل بول</span>
+                    <span class="status-indicator" id="ind-pickle"></span>
+                </div>
+                <div class="activity-card" id="activity-walk">
+                    <span class="activity-name">🚶 المشي</span>
+                    <span class="status-indicator" id="ind-walk"></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="locationModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center;">
+        <div style="background: #2c3e50; padding: 20px; border-radius: 10px; width: 300px; color: white;">
+            <span id="closeModal" style="float: right; cursor: pointer; font-size: 24px;">&times;</span>
+            <h3 style="margin-top: 0;">اختر موقعك</h3>
+            <label>الدولة:</label>
+            <select id="countrySelect" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;">
+                <option value="EG">مصر</option>
+            </select>
+            <label>المحافظة:</label>
+            <select id="govSelect" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;">
+                <option value="Cairo">القاهرة</option>
+                <option value="Giza">الجيزة</option>
+                <option value="Alex">الإسكندرية</option>
+            </select>
+            <button id="saveLocationBtn" style="width: 100%; padding: 10px; background: #3498db; border: none; border-radius: 5px; color: white; cursor: pointer;">حفظ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
